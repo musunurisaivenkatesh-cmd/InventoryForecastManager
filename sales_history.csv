@@ -1,0 +1,50 @@
+ItemID,ItemName,Category,Month,Quantity,Revenue
+P001,Laptop,Electronics,1,120,96000.00
+P001,Laptop,Electronics,2,135,108000.00
+P001,Laptop,Electronics,3,145,116000.00
+P001,Laptop,Electronics,4,160,128000.00
+P001,Laptop,Electronics,5,175,140000.00
+P001,Laptop,Electronics,6,190,152000.00
+P002,Mouse,Accessories,1,450,13500.00
+P002,Mouse,Accessories,2,480,14400.00
+P002,Mouse,Accessories,3,510,15300.00
+P002,Mouse,Accessories,4,530,15900.00
+P002,Mouse,Accessories,5,560,16800.00
+P002,Mouse,Accessories,6,590,17700.00
+P003,Keyboard,Accessories,1,320,48000.00
+P003,Keyboard,Accessories,2,310,46500.00
+P003,Keyboard,Accessories,3,330,49500.00
+P003,Keyboard,Accessories,4,340,51000.00
+P003,Keyboard,Accessories,5,350,52500.00
+P003,Keyboard,Accessories,6,360,54000.00
+P004,Monitor,Electronics,1,85,42500.00
+P004,Monitor,Electronics,2,90,45000.00
+P004,Monitor,Electronics,3,95,47500.00
+P004,Monitor,Electronics,4,100,50000.00
+P004,Monitor,Electronics,5,105,52500.00
+P004,Monitor,Electronics,6,110,55000.00
+P005,USB Cable,Accessories,1,800,8000.00
+P005,USB Cable,Accessories,2,750,7500.00
+P005,USB Cable,Accessories,3,780,7800.00
+P005,USB Cable,Accessories,4,760,7600.00
+P005,USB Cable,Accessories,5,770,7700.00
+P005,USB Cable,Accessories,6,790,7900.00
+P006,Headphones,Electronics,1,200,60000.00
+P006,Headphones,Electronics,2,220,66000.00
+P006,Headphones,Electronics,3,240,72000.00
+P006,Headphones,Electronics,4,260,78000.00
+P006,Headphones,Electronics,5,280,84000.00
+P006,Headphones,Electronics,6,300,90000.00
+P007,Webcam,Electronics,1,45,22500.00
+P007,Webcam,Electronics,2,42,21000.00
+P007,Webcam,Electronics,3,40,20000.00
+P007,Webcam,Electronics,4,38,19000.00
+P007,Webcam,Electronics,5,35,17500.00
+P007,Webcam,Electronics,6,32,16000.00
+P008,Printer,Electronics,1,60,90000.00
+P008,Printer,Electronics,2,65,97500.00
+P008,Printer,Electronics,3,70,105000.00
+P008,Printer,Electronics,4,75,112500.00
+P008,Printer,Electronics,5,80,120000.00
+P008,Printer,Electronics,6,85,127500.00
+p009,Itemtest,Electronics,1,50,50000.00

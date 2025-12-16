@@ -1,0 +1,5 @@
+ItemID,ItemName,Category,Month,Quantity,Revenue
+P100,One,CategoryA,1,10,100.0
+P200,Two,CategoryB,1,5,50.0
+P300,Three,CategoryC,1,20,200.0
+P300,Three,CategoryC,2,25,250.0

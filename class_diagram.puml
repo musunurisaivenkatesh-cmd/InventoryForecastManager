@@ -1,0 +1,126 @@
+@startuml
+' Classes, attributes (+ public, - private), methods
+interface Forecaster {
+  +double forecast(List<Sales> salesHistory, int forecastPeriod) throws InsufficientDataException
+  +String getMethodName()
+}
+
+class Product {
+  -String itemId
+  -String itemName
+  -String category
+  +Product(String itemId, String itemName, String category)
+  +String getItemId()
+  +void setItemId(String itemId)
+  +String getItemName()
+  +void setItemName(String itemName)
+  +String getCategory()
+  +void setCategory(String category)
+  +boolean equals(Object)
+  +int hashCode()
+  +String toString()
+}
+
+class Sales {
+  -Product product
+  -int month
+  -int quantity
+  -double revenue
+  +Sales(Product product, int month, int quantity, double revenue)
+  +Product getProduct()
+  +void setProduct(Product product)
+  +int getMonth()
+  +void setMonth(int month)
+  +int getQuantity()
+  +void setQuantity(int quantity)
+  +double getRevenue()
+  +void setRevenue(double revenue)
+  +String toString()
+}
+
+abstract class SalesAnalyzer {
+  +double calculateAverage(List<Sales> salesHistory)
+  +int calculateTotal(List<Sales> salesHistory)
+  +abstract double analyze(List<Sales> salesHistory)
+}
+
+class LinearTrendForecaster {
+  -{static} final int MIN_DATA_POINTS
+  +double forecast(List<Sales> salesHistory, int forecastPeriod) throws InsufficientDataException
+  -double calculateSlope(List<Sales> salesHistory)
+  -double calculateAverageMonth(List<Sales> salesHistory)
+  +String getMethodName()
+  +double analyze(List<Sales> salesHistory)
+}
+
+class InsufficientDataException {
+  +InsufficientDataException(String message)
+  +InsufficientDataException(String message, Throwable cause)
+}
+
+class InventoryForecastManager {
+  -{static} final String SALES_HISTORY_FILE
+  -{static} final String FORECAST_FILE
+  -{static} final int DEFAULT_THRESHOLD
+  -Map<Product,List<Sales>> salesByProduct
+  -Forecaster forecaster
+  -int threshold
+  +InventoryForecastManager()
+  +void readSalesHistory(String filename) throws IOException
+  +Map<Product,Double> generateForecasts(int forecastPeriod)
+  +void writeForecast(Map<Product,Double> forecasts, String filename, int forecastPeriod) throws IOException
+  +void displaySummary(Map<Product,Double> forecasts)
+  +void setThreshold(int threshold)
+  +void searchAndDisplayItem(Map<Product,Double> forecasts, String itemName, int forecastPeriod)
+  +{static} void main(String[] args)
+}
+
+' Relationships and colors
+skinparam shadowing true
+skinparam roundCorner 15
+
+' Define colour blocks similar to provided image
+class InventoryForecastManager #8fbbe6
+class Forecaster #f4e09b
+class SalesAnalyzer #cda0dd
+class LinearTrendForecaster #ffffff
+class Product #f4c69a
+class Sales #d4b2e6
+class InsufficientDataException #f4b3b3
+
+' Relationships
+Forecaster <|.. LinearTrendForecaster : implements
+SalesAnalyzer <|-- LinearTrendForecaster : extends
+InventoryForecastManager "1" o-- "*" Product : manages
+InventoryForecastManager "1" o-- "*" Sales : manages
+Sales *-- Product : composition
+InventoryForecastManager ..> Forecaster : uses
+InventoryForecastManager ..> LinearTrendForecaster : default forecaster
+LinearTrendForecaster ..> InsufficientDataException : throws
+InsufficientDataException --|> Exception : inherits
+
+note right of InventoryForecastManager::main
+  Input order:
+  1. Read sales_history
+  2. Prompt for forecastPeriod
+  3. Prompt for threshold
+  4. Optional: search item
+end note
+
+note right of InventoryForecastManager::writeForecast
+  Sorts forecasts in descending
+  order before writing
+end note
+
+note bottom of InventoryForecastManager
+  Cleanup & I/O errors:
+  finally block calls scanner.close()
+  IOException handled for read/write
+end note
+
+note left of LinearTrendForecaster::forecast
+  Formula: y = intercept + slope * forecastPeriod
+  (not strictly "months ahead")
+end note
+
+@enduml
